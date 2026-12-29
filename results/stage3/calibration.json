@@ -1,0 +1,708 @@
+{
+ "similarity_only": {
+  "auc": 0.631,
+  "best_possible": 24
+ },
+ "rows": [
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": -5,
+   "right": 26,
+   "questions": 36,
+   "genuine_lost": [],
+   "false_matches": [
+    "NC02",
+    "NC07",
+    "NC09",
+    "NC11",
+    "NC13",
+    "NC14",
+    "NC15",
+    "NC16"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": -4,
+   "right": 29,
+   "questions": 36,
+   "genuine_lost": [],
+   "false_matches": [
+    "NC02",
+    "NC11",
+    "NC13",
+    "NC15",
+    "NC16"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": -3,
+   "right": 31,
+   "questions": 36,
+   "genuine_lost": [
+    "D06"
+   ],
+   "false_matches": [
+    "NC11",
+    "NC16"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": -2.5,
+   "right": 31,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": -2,
+   "right": 31,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": -1.5,
+   "right": 31,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": -1,
+   "right": 31,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": -0.5,
+   "right": 31,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": 0,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06",
+    "Q11"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": 0.5,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06",
+    "Q11"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": 1,
+   "right": 29,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06",
+    "Q07",
+    "Q11"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "any candidate passes, return the best ranked",
+   "threshold": 2,
+   "right": 29,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": -5,
+   "right": 26,
+   "questions": 36,
+   "genuine_lost": [],
+   "false_matches": [
+    "NC02",
+    "NC07",
+    "NC09",
+    "NC11",
+    "NC13",
+    "NC14",
+    "NC15",
+    "NC16"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": -4,
+   "right": 29,
+   "questions": 36,
+   "genuine_lost": [],
+   "false_matches": [
+    "NC02",
+    "NC11",
+    "NC13",
+    "NC15",
+    "NC16"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": -3,
+   "right": 31,
+   "questions": 36,
+   "genuine_lost": [
+    "D06"
+   ],
+   "false_matches": [
+    "NC11",
+    "NC16"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": -2.5,
+   "right": 31,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": -2,
+   "right": 31,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": -1.5,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q11",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": -1,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q11",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": -0.5,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q11",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": 0,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06",
+    "Q11"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": 0.5,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06",
+    "Q11"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": 1,
+   "right": 29,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06",
+    "Q07",
+    "Q11"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "return the best ranked that passes",
+   "threshold": 2,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [],
+   "wrong_moment": [
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": -5,
+   "right": 28,
+   "questions": 36,
+   "genuine_lost": [
+    "D06",
+    "Q07"
+   ],
+   "false_matches": [
+    "NC07",
+    "NC11",
+    "NC13",
+    "NC16"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": -4,
+   "right": 29,
+   "questions": 36,
+   "genuine_lost": [
+    "D06",
+    "Q07"
+   ],
+   "false_matches": [
+    "NC11",
+    "NC13",
+    "NC16"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": -3,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "D06",
+    "Q07"
+   ],
+   "false_matches": [
+    "NC11",
+    "NC16"
+   ],
+   "wrong_moment": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": -2.5,
+   "right": 30,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D02",
+    "D06",
+    "Q07"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": -2,
+   "right": 28,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D02",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": -1.5,
+   "right": 28,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D02",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": -1,
+   "right": 28,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D02",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": -0.5,
+   "right": 28,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D02",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [
+    "NC11"
+   ],
+   "wrong_moment": [
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": 0,
+   "right": 28,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D02",
+    "D03",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [],
+   "wrong_moment": [
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": 0.5,
+   "right": 28,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D02",
+    "D03",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [],
+   "wrong_moment": [
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": 1,
+   "right": 28,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D02",
+    "D03",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [],
+   "wrong_moment": [
+    "Q13"
+   ]
+  },
+  {
+   "rule": "only the best ranked is checked",
+   "threshold": 2,
+   "right": 27,
+   "questions": 36,
+   "genuine_lost": [
+    "Q05",
+    "D02",
+    "D03",
+    "D04",
+    "D06",
+    "Q07",
+    "Q11",
+    "Q12"
+   ],
+   "false_matches": [],
+   "wrong_moment": [
+    "Q13"
+   ]
+  }
+ ],
+ "highest_odds": {
+  "NC01": -5.15,
+  "NC02": -3.93,
+  "NC03": -5.97,
+  "NC04": -5.03,
+  "NC05": -5.32,
+  "NC06": -5.35,
+  "NC07": -4.25,
+  "NC08": -6.99,
+  "NC09": -5.0,
+  "NC10": -5.78,
+  "NC11": 1.28,
+  "NC12": -5.95,
+  "NC13": -3.44,
+  "NC14": -4.86,
+  "NC15": -3.56,
+  "NC16": -2.7,
+  "Q01": 11.63,
+  "Q02": 8.88,
+  "Q03": 9.36,
+  "Q04": 7.42,
+  "Q05": -2.99,
+  "D01": 7.03,
+  "D02": 7.33,
+  "D03": 3.79,
+  "D04": 4.25,
+  "D05": 5.5,
+  "D06": -3.24,
+  "D07": 9.34,
+  "Q06": 10.77,
+  "Q07": 0.88,
+  "Q08": 7.31,
+  "Q09": 6.52,
+  "Q10": 7.59,
+  "Q11": -0.1,
+  "Q12": 1.17,
+  "Q13": 6.03
+ }
+}

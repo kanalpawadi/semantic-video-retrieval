@@ -1,3 +1,92 @@
+# Stage 3 notes
+
+## Result
+
+| Questions | Stage 2 | Stage 3 | False matches rejected | Genuine matches lost |
+|---|---|---|---|---|
+| Supplied (Q01-Q20) | 14/20 | **17/20** | 4 of 4 | 1 of 16 (Q05) |
+| Calibration (used to choose the rule) | 18/36 | 31/36 | 15 of 16 | 2 of 20 (Q05, D06) |
+| **Test (never used to choose the rule)** | 11/33 | **30/33** | **19 of 20** | **0 of 13** |
+
+A question counts as right when the returned moment shows the event, or when `NOT_FOUND` is returned
+and the event is in none of the videos. Labels were made by eye:
+[eval/rejection_labels.json](eval/rejection_labels.json). Per question:
+[scores.json](results/stage3/scores.json).
+
+**The seven new questions (Q14-Q20).** Q14, Q16, Q18 and Q20 have no match: there is no cyclist in the
+gym, yellow school bus, yellow helmet or red bicycle. All four were false matches before and are now
+rejected. Q15 and Q17 are right before and after. Q19 returns the wrong moment before and after.
+
+## The rule
+
+Show the 10 best frames to Qwen3.5-0.8B and ask *"Does this image show the following? ... Answer Yes
+or No."* **Answer `NOT_FOUND` only if none of the 10 has log-odds of "Yes" of at least -1.5.**
+Otherwise return the Stage 2 answer unchanged. So this step can remove answers but never move them.
+
+## How it was chosen
+
+The split was fixed before any score was computed. Calibration: Q01-Q13, seven older development
+questions, and 16 written questions with no match. Many are near misses, such as a birthday cake on a
+table that really exists. Test: Q14-Q20, the 10 Stage 2 held-out questions and 16 other questions with
+no match.
+
+**Why not a similarity threshold?** Similarity says which frame is closest, not whether it is close
+enough. On calibration, even the best threshold chosen with hindsight is right on 24 of 36, and always
+answering `FOUND` already gives 20 of 36.
+
+| Signal: highest value over the 10 frames | AUC on calibration |
+|---|---|
+| Similarity | 0.631 |
+| SmolVLM2-500M, already in use for ranking | 0.881 |
+| InternVL3.5-1B | 0.922 |
+| **Qwen3.5-0.8B** | **0.978** |
+
+AUC is the chance that a genuine question scores above one with no match. The three models were
+compared with quick experiments that are not included; the rest is reproduced by
+`scripts/calibrate_rejection.py`.
+
+**Threshold.** Every value tested from -3 to -0.5 gives the same 31 of 36
+([calibration.json](results/stage3/calibration.json)). The closest calibration questions on either
+side score -2.7 and -0.1, so I took a value near the middle. Two stricter rules, which also required
+the returned frame itself to pass or moved to the best passing frame, did no better.
+
+## What goes wrong
+
+- **Q05, lost.** The pedestrian is there. For "Show a pedestrian" the same crops score up to 6.8, but
+  the model does not confirm "walking left ... after the bus and bicycle are gone" from one still.
+- **D06, lost.** The boom lift is parked, so the crops follow moving cars instead of it. On whole
+  frames the model scores it above 8. Checking whole frames as well did not help overall: it brought
+  back other false matches and doubles the cost.
+- **False matches left.** NC11, a birthday cake on the food table, and NT07, a helicopter over the
+  parking lot, where one of 10 crops passed.
+- **Wrong moments.** Q13, Q19, D02 and H03. The rule cannot fix these, and they are mostly actions.
+
+A threshold of -3 would rescue Q05, but it would accept another false match and sits on the edge of the
+data, so I did not move it.
+
+## Limits
+
+- The sets are small. Losing 0 of 13 genuine matches is still compatible with losing about 1 in 5.
+- All questions are about the same four cameras. The threshold may shift on other footage.
+- The held-out questions H01-H10 had been seen during Stage 2 ranking, but not for rejection.
+- The test set was run three times, because the code was changed to save memory. The rule and
+  threshold did not change, and neither did any decision.
+
+## Cost
+
+| | Stage 2 | Stage 3 |
+|---|---|---|
+| Median time per question, GPU | 0.5 s | 1.1 s |
+| Slowest question, GPU | 0.7 s | 2.5 s |
+| Peak GPU memory | | 1.8 GB |
+| Per question on the CPU | | 4 s if the first frame passes, 38 s if rejected |
+
+A rejection is the slowest case, because all 10 frames must be checked. Indexing did not change.
+
+These times vary with the laptop's power state. In two later runs on battery, with the GPU limited to
+1,500 of 2,100 MHz, the median was 1.9 s and the slowest question 8.3 s. The longer of the two took
+84 s for all 20 questions including model loading. The answers were identical.
+
 # Stage 2 notes
 
 ## Result

@@ -4,10 +4,12 @@ import json
 import cv2
 import numpy as np
 import pytest
+import torch
 
-from main import load_queries
+from main import answer_queries, load_queries
 from vidsearch.index import Index, build_index
 from vidsearch.rerank import CANDIDATES, candidate_image, combine
+from vidsearch.verify import THRESHOLD, any_match, to_patches
 from vidsearch.motion import background_of, motion_boxes, shrink
 from vidsearch.video import list_videos, resize_frame, sample_frames
 
@@ -116,6 +118,61 @@ def test_stored_frame_matches_the_video(tmp_path):
     image = candidate_image(index.frame_image(top["frame"]), top["best_crop"])
     assert image.shape == (512, 512, 3)
     assert (image[..., 0].astype(int) - image[..., 1] > 100).any()  # the red square is visible
+
+
+class ColourTexts(ColourEncoder):
+    """Understands the questions "red" and "green"."""
+    def encode_texts(self, texts):
+        return np.array([{"red": [1, 0, 0], "green": [0, 1, 0]}[t] for t in texts], np.float32)
+
+
+class ColourVerifier:
+    """Says yes when the image really contains the named colour."""
+    device = "cpu"
+
+    def matches(self, query, images):
+        channel = ["red", "green"].index(query)
+        return any((i[..., channel].astype(int) - i[..., 1 - channel] > 100).any() for i in images)
+
+
+def test_question_without_a_match_is_rejected_in_the_required_format(tmp_path):
+    """Stage 3 failure: a search always has a best frame, even when nothing matches (Q14)."""
+    (tmp_path / "videos").mkdir()
+    write_small_mover(tmp_path / "videos" / "a.mp4", RED)
+    build_index(tmp_path / "videos", tmp_path / "index", ColourTexts(), 2, "squash")
+    index, encoder = Index(tmp_path / "index"), ColourTexts()
+    queries = [{"id": "p", "text": "red"}, {"id": "demo", "text": "green"}]
+    before, _ = answer_queries(queries, index, encoder)
+    after, _ = answer_queries(queries, index, encoder, make_verifier=ColourVerifier)
+    assert before[1]["status"] == "FOUND"  # the failure
+    assert after[1] == {"id": "demo", "status": "NOT_FOUND"}
+    assert after[0] == before[0]  # genuine answers do not change
+    assert set(after[0]) == {"id", "status", "video_id", "time_s", "score"}
+    assert before[0]["time_s"] == index.best(encoder.encode_texts(["red"])[0])[1]
+    assert answer_queries([], index, encoder, make_verifier=ColourVerifier) == ([], [])
+
+
+def test_check_stops_at_the_first_pass_and_looks_at_everything_before_rejecting():
+    seen = []
+
+    def ask(query, images):
+        seen.extend(images)
+        return np.array(images, np.float32)
+
+    low = THRESHOLD - 1
+    assert any_match(ask, "q", [low, THRESHOLD, low, low], chunk=1) and len(seen) == 2
+    seen.clear()
+    assert not any_match(ask, "q", [low] * 7, chunk=5) and len(seen) == 7
+
+
+def test_patches_keep_every_pixel():
+    images = torch.arange(2 * 64 * 64 * 3, dtype=torch.int64).reshape(2, 64, 64, 3) % 251
+    patches = to_patches(images)
+    assert patches.shape == (2 * 16, 3 * 2 * 16 * 16)
+    first = ((patches[0].reshape(3, 2, 16, 16)[:, 0] + 1) * 127.5).round().long()
+    assert torch.equal(first, images[0, :16, :16].permute(2, 0, 1))
+    second = ((patches[1].reshape(3, 2, 16, 16)[:, 0] + 1) * 127.5).round().long()
+    assert torch.equal(second, images[0, :16, 16:32].permute(2, 0, 1))
 
 
 def test_bad_inputs_fail_clearly(tmp_path):

@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contact_sheet import frame_at  # noqa: E402
 from vidsearch.encoder import Encoder  # noqa: E402
 from vidsearch.index import Index  # noqa: E402
-from vidsearch.rerank import Reranker  # noqa: E402
+from vidsearch.rerank import CANDIDATES, GAP_S, Reranker  # noqa: E402
 from vidsearch.video import list_videos  # noqa: E402
 
 W, H = 480, 270
@@ -68,7 +68,8 @@ def main():
         found[name] = {q["id"]: index.ranked(v, 3) for q, v in zip(labels, vectors)}
         if name == "after" and args.rerank:
             reranker = Reranker(encoder.device)
-            found[name] = {q["id"]: reranker.ranked(index, q["text"], v, 3)
+            found[name] = {q["id"]: reranker.rank(
+                index, q["text"], index.ranked(v, CANDIDATES, GAP_S))[:3]
                            for q, v in zip(labels, vectors)}
 
     report = {"hits": {}, "questions": []}

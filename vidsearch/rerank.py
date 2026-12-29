@@ -69,15 +69,13 @@ class Reranker:
             answers.append(logits[:, self.yes].logsumexp(1) - logits[:, self.no].logsumexp(1))
         return torch.cat(answers).cpu().numpy()
 
-    def ranked(self, index, query, query_vector, count):
-        """Return the top candidates reordered by the combined score."""
-        candidates = index.ranked(query_vector, CANDIDATES, GAP_S)
-        images = [candidate_image(index.frame_image(c["frame"]), c["best_crop"])
-                  for c in candidates]
-        scores = combine([c["score"] for c in candidates], self.ask(query, images))
-        return [{**candidates[i], "score": float(scores[i])} for i in np.argsort(-scores)[:count]]
+    def rank(self, index, query, candidates):
+        """Return the candidates with their combined scores, best first."""
+        answers = self.ask(query, [image_of(index, c) for c in candidates])
+        scores = combine([c["score"] for c in candidates], answers)
+        return [{**candidates[i], "score": float(scores[i])} for i in np.argsort(-scores)]
 
-    def best(self, index, query, query_vector):
-        """Return (video_id, time_s, score) after checking the top candidates."""
-        top = self.ranked(index, query, query_vector, 1)[0]
-        return top["video_id"], top["time_s"], top["score"]
+
+def image_of(index, candidate):
+    """Return what the second and third pass see of one candidate."""
+    return candidate_image(index.frame_image(candidate["frame"]), candidate["best_crop"])

@@ -167,7 +167,7 @@ class Index:
         """Return the best frames as dicts, skipping near-duplicates within gap_s seconds."""
         scores, similarity = self.score_frames(query_vector)
         results = []
-        for frame in np.argsort(-scores):
+        for frame in np.argsort(-scores, kind="stable"):  # ties: earliest first
             video_id, time_s = self.video_of(frame), float(self.times[frame])
             if any(r["video_id"] == video_id and abs(r["time_s"] - time_s) < gap_s
                    for r in results):

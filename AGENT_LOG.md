@@ -40,3 +40,21 @@ Other checks:
 - The new test first failed because its synthetic distractor was redder than the target. The scene was
   corrected, and the test still asserts that whole-frame search fails on it.
 - The evidence sheet showed that Q05 is correct partly by luck, so the notes say so.
+
+## Stage 3
+
+**Instruction.** Add a way to reject questions with no matching evidence, choose its rule on a
+labelled calibration set, and score it once on questions that were kept apart.
+
+**Check.** The first full version gave the right answers, but its memory use was measured too: 3.7 GB
+on a 4 GB card, with three models loaded. A larger batch filled the card and slowed to a crawl.
+
+**Decision.** Changed the design to run one model at a time. Peak memory fell to 1.8 GB and all
+answers stayed the same.
+
+Other checks:
+- A new test failed and exposed a real bug: equal scores were ordered arbitrarily. Fixed.
+- The two genuine matches that were lost were traced to their causes instead of moving the threshold
+  to rescue them.
+- The frames of the rejected questions were inspected by eye, and rejection was run in a clean
+  CPU-only installation.
