@@ -1,0 +1,78 @@
+{
+ "answers_before": {
+  "groups": {
+   "supplied": {
+    "right": 19,
+    "total": 24,
+    "correct moment": 15,
+    "genuine match lost": 2,
+    "wrong moment": 3,
+    "correctly rejected": 4
+   }
+  },
+  "questions": {
+   "Q01": "correct moment",
+   "Q02": "correct moment",
+   "Q03": "correct moment",
+   "Q04": "correct moment",
+   "Q05": "genuine match lost",
+   "Q06": "correct moment",
+   "Q07": "correct moment",
+   "Q08": "correct moment",
+   "Q09": "correct moment",
+   "Q10": "correct moment",
+   "Q11": "correct moment",
+   "Q12": "correct moment",
+   "Q13": "wrong moment",
+   "Q14": "correctly rejected",
+   "Q15": "correct moment",
+   "Q16": "correctly rejected",
+   "Q17": "correct moment",
+   "Q18": "correctly rejected",
+   "Q19": "wrong moment",
+   "Q20": "correctly rejected",
+   "Q21": "correct moment",
+   "Q22": "wrong moment",
+   "Q23": "genuine match lost",
+   "Q24": "correct moment"
+  }
+ },
+ "answers": {
+  "groups": {
+   "supplied": {
+    "right": 20,
+    "total": 24,
+    "correct moment": 16,
+    "wrong moment": 3,
+    "correctly rejected": 4,
+    "genuine match lost": 1
+   }
+  },
+  "questions": {
+   "Q01": "correct moment",
+   "Q02": "correct moment",
+   "Q03": "correct moment",
+   "Q04": "correct moment",
+   "Q05": "correct moment",
+   "Q06": "correct moment",
+   "Q07": "correct moment",
+   "Q08": "correct moment",
+   "Q09": "correct moment",
+   "Q10": "correct moment",
+   "Q11": "correct moment",
+   "Q12": "correct moment",
+   "Q13": "wrong moment",
+   "Q14": "correctly rejected",
+   "Q15": "correct moment",
+   "Q16": "correctly rejected",
+   "Q17": "correct moment",
+   "Q18": "correctly rejected",
+   "Q19": "wrong moment",
+   "Q20": "correctly rejected",
+   "Q21": "correct moment",
+   "Q22": "wrong moment",
+   "Q23": "genuine match lost",
+   "Q24": "correct moment"
+  }
+ }
+}

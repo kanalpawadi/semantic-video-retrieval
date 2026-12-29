@@ -47,8 +47,9 @@ def main():
         if answer["status"] == "FOUND":
             frame = frame_at(videos[answer["video_id"]], answer["time_s"])
             tile[:HEIGHT] = cv2.resize(frame, (WIDTH, HEIGHT), interpolation=cv2.INTER_AREA)
-            title = (f"{answer['id']}  {answer['video_id']} @ {answer['time_s']:.2f}s  "
-                     f"score {answer['score']:.3f}")
+            title = f"{answer['id']}  {answer['video_id']} @ {answer['time_s']:.2f}s"
+            if "score" in answer:
+                title += f"  score {answer['score']:.3f}"
         cv2.putText(tile, title, (8, HEIGHT + 24), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 0, 0), 2)
         for row, line in enumerate(textwrap.wrap(texts[answer["id"]], 72)[:2]):
             cv2.putText(tile, line, (8, HEIGHT + 48 + 22 * row), cv2.FONT_HERSHEY_SIMPLEX,

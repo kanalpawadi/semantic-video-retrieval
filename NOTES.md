@@ -1,3 +1,5 @@
+Stage 4 is described in [REPORT.md](REPORT.md).
+
 # Stage 3 notes
 
 ## Result

@@ -1,0 +1,23 @@
+{
+  "note": "Before/after questions written and labelled by eye before the method was built. Only the calibration rows (P) may choose the method. Used only by scripts, never by main.py.",
+  "queries": [
+    {"id": "P1", "text": "Before standing up, show the woman in the blue shirt sitting behind the snack table.", "absent": false, "video_id": "V4", "ranges": [[0, 9.2]], "split": "calibration"},
+    {"id": "P2", "text": "Show the pedestrian in dark clothes on the right side of the red SUV before walking past it.", "absent": false, "video_id": "V2", "ranges": [[39.3, 42.5]], "split": "calibration"},
+    {"id": "P3", "text": "Show the cyclist riding past the red SUV after the white bus has left.", "absent": false, "video_id": "V2", "ranges": [[34, 38.3]], "split": "calibration"},
+    {"id": "P4", "text": "Before reaching the drinks table, show the person in light blue walking alone on the gym floor.", "absent": false, "video_id": "V3", "ranges": [[26.5, 41.9]], "split": "calibration"},
+    {"id": "P5", "text": "After standing at the snack table, show the man in the grey sweater walking away down the hallway.", "absent": false, "video_id": "V4", "ranges": [[47, 52.6]], "split": "calibration"},
+    {"id": "P6", "text": "Show the empty driveway next to the red SUV before the white bus arrives.", "absent": false, "video_id": "V2", "ranges": [[0, 15.2]], "split": "calibration"},
+    {"id": "P7", "text": "After people have lined up at the counter, show a person in a dark jacket standing by the glass doors.", "absent": false, "video_id": "V1", "ranges": [[40.5, 43.2]], "split": "calibration"},
+    {"id": "P8", "text": "Show the customer with the backpack standing upright at the snack table before bending down to the bag.", "absent": false, "video_id": "V4", "ranges": [[0, 25.2]], "split": "calibration"},
+    {"id": "P9", "text": "Before the cyclist appears, show a police car next to the red SUV.", "absent": true, "split": "calibration"},
+    {"id": "K1", "text": "After the bus has passed, show the orange lift in full view next to the parked cars.", "absent": false, "video_id": "V2", "ranges": [[22, 60]], "split": "test"},
+    {"id": "K2", "text": "Show the person in light blue standing alone at the drinks table before the person in black joins them.", "absent": false, "video_id": "V3", "ranges": [[42.2, 55.8]], "split": "test"},
+    {"id": "K3", "text": "Show a person in a dark coat near the glass doors before the line forms at the counter.", "absent": false, "video_id": "V1", "ranges": [[5, 9]], "split": "test"},
+    {"id": "K4", "text": "Show the seller in the blue shirt standing behind the snack table after she gets up from the chair.", "absent": false, "video_id": "V4", "ranges": [[10, 60]], "split": "test"},
+    {"id": "K5", "text": "Show the pedestrian to the left of the red SUV after the cyclist has ridden away.", "absent": false, "video_id": "V2", "ranges": [[46, 60]], "split": "test"},
+    {"id": "K6", "text": "After the person in light blue has walked away from the chairs, show two people together at the drinks table.", "absent": false, "video_id": "V3", "ranges": [[56, 60]], "split": "test"},
+    {"id": "K7", "text": "Before the man in the grey sweater walks away, show him standing beside the customer at the snack table.", "absent": false, "video_id": "V4", "ranges": [[0, 47.2]], "split": "test"},
+    {"id": "K8", "text": "Show the white bus coming in from the left before it reaches the red SUV.", "absent": false, "video_id": "V2", "ranges": [[13.5, 18.4]], "split": "test"},
+    {"id": "K9", "text": "After the bus leaves, show a horse standing on the driveway.", "absent": true, "split": "test"}
+  ]
+}

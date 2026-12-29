@@ -4,8 +4,9 @@ python main.py index  --videos videos --out index
 python main.py search --index index --queries queries.json --out answers.json
 
 Earlier versions are still available:
-Stage 1: index --model clip-b32 --views whole
-Stage 2: search --reject off
+Stage 1: index --model clip-b32 --views whole, then search --event-order off
+Stage 2: search --reject off --event-order off
+Stage 3: search --event-order off
 """
 import argparse
 import json
@@ -35,12 +36,15 @@ def load_queries(path):
 
 def run_index(args):
     from vidsearch.encoder import Encoder
-    from vidsearch.index import build_index
+    from vidsearch.index import WORKERS, build_index
 
     if args.fps <= 0:
         raise SystemExit("error: --fps must be positive")
+    workers = WORKERS if args.workers is None else args.workers
+    if workers < 1:
+        raise SystemExit("error: --workers must be at least 1")
     manifest = build_index(args.videos, args.out, Encoder(args.model), args.fps, args.resize,
-                           args.views)
+                           args.views, workers=workers)
     print(json.dumps(manifest, indent=2))
 
 
@@ -53,13 +57,15 @@ def release(owner):
     torch.cuda.empty_cache()
 
 
-def answer_queries(queries, index, encoder, make_reranker=None, make_verifier=None):
+def answer_queries(queries, index, encoder, make_reranker=None, make_verifier=None,
+                   event_order=True):
     """Return (answers, seconds per question).
 
     The passes run one after another over all questions, so that only one model is in memory
     at a time: together they do not fit safely on a 4 GB GPU. Without a verifier the best
     moment is always returned. Loading and warming up a model is not part of the seconds.
     """
+    from vidsearch.order import split_order
     from vidsearch.rerank import CANDIDATES, GAP_S, image_of
 
     seconds = [0.0] * len(queries)
@@ -75,10 +81,17 @@ def answer_queries(queries, index, encoder, make_reranker=None, make_verifier=No
             seconds[i] += time.perf_counter() - start
             yield i, result
 
-    texts = [q["text"] for q in queries]
+    # "Show X before Y": search for X, and use Y only for its place in time.
+    orders = [split_order(q["text"]) if event_order else None for q in queries]
+    texts = [order[0] if order else q["text"] for order, q in zip(orders, queries)]
     count = CANDIDATES if make_reranker or make_verifier else 1
-    for i, candidates in run_pass(
-            lambda i: index.ranked(encoder.encode_texts([texts[i]])[0], count, GAP_S)):
+
+    def search(i):
+        vector = encoder.encode_texts([texts[i]])[0]
+        order = orders[i] and (orders[i][1], encoder.encode_texts([orders[i][2]])[0])
+        return index.ranked(vector, count, GAP_S, order)
+
+    for i, candidates in run_pass(search):
         found[i] = candidates
     release(encoder)
     if make_reranker:
@@ -132,7 +145,8 @@ def run_search(args):
                 print("no GPU: the no-match check takes about 3 s per image, up to 10 images per "
                       "question; --reject off skips it", file=sys.stderr)
 
-    answers, seconds = answer_queries(queries, index, encoder, make_reranker, make_verifier)
+    answers, seconds = answer_queries(queries, index, encoder, make_reranker, make_verifier,
+                                      args.event_order == "on")
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(answers, indent=2) + "\n", encoding="utf-8")
@@ -161,6 +175,8 @@ def main():
     index.add_argument("--resize", default=DEFAULT_RESIZE, choices=["crop", "squash", "pad"])
     index.add_argument("--views", default=DEFAULT_VIEWS, choices=["whole", "motion"],
                        help="whole frames only, or also crops around moving things")
+    index.add_argument("--workers", type=int, help="threads for video and image work (default: "
+                       "up to 8); 1 gives the same index, more slowly")
     index.set_defaults(run=run_index)
 
     search = commands.add_parser("search", help="answer queries from a saved index")
@@ -172,6 +188,8 @@ def main():
     search.add_argument("--reject", default="auto", choices=["auto", "on", "off"],
                         help="answer NOT_FOUND when no candidate matches (auto: whenever the "
                              "index stores frames); off gives the Stage 2 behaviour")
+    search.add_argument("--event-order", default="on", choices=["on", "off"],
+                        help='use the order of events in questions such as "X before Y"')
     search.set_defaults(run=run_search)
 
     args = parser.parse_args()

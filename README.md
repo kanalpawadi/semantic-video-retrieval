@@ -2,7 +2,8 @@
 
 Finds the moment in a folder of silent videos that best matches a plain-English question, or says
 that nothing matches.
-Built for the AI2SEE computer vision assessment. Current state: **Stage 3, rejecting questions with no match**.
+Built for the AI2SEE computer vision assessment. Current state: **Stage 4, final**.
+The two-page summary is in [REPORT.md](REPORT.md).
 
 ## Setup
 
@@ -21,7 +22,7 @@ pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu126
 ```
 
 A GPU is used when present; otherwise everything runs on the CPU,
-where indexing is about 13 times slower (roughly 1.8 s per second of video). The first run downloads
+where indexing is far slower (roughly 1.8 s per second of video). The first run downloads
 the SigLIP 2 (1.5 GB) and Qwen3.5-0.8B (1.7 GB) weights and, with a GPU, SmolVLM2 (2 GB) from
 Hugging Face.
 
@@ -57,29 +58,44 @@ reads only the saved index and never opens the videos.
    each region that differs from it: mostly people and vehicles.
 3. Encode the whole frame and its crops with SigLIP 2 (ViT-B/16, 224 pixels) and save the vectors.
 4. Encode the question. Score each frame as the mean of its whole-frame similarity and its best
-   crop's similarity.
+   crop's similarity. A question about order, such as "show X before Y", is split first: X is what
+   gets returned, and Y must appear on the correct side of it in the same video.
 5. With a GPU, show the top 10 frames to a small vision-language model (SmolVLM2-500M), ask whether
    each matches the question, and add its answer to the score.
 6. Show the same 10 frames, best first, to a second model (Qwen3.5-0.8B) and stop at the first
    "yes". If there is none, answer `NOT_FOUND`. Otherwise return the best frame from step 5.
 
 The models run one after another, so only one is in GPU memory at a time (peak 1.8 GB).
+Indexing reads video, resizes images and feeds the encoder at the same time: about 16 s for four
+one-minute videos on the RTX 3050 Laptop. `--workers 1` does one thing at a time (about 37 s) and
+builds exactly the same index.
 
 | `search` option | Effect | Time per question on the RTX 3050 Laptop | On the CPU |
 |---|---|---|---|
-| default | steps 4-6 (on a CPU: 4 and 6) | about 1.1 s, up to 2.5 s | 4 to 38 s |
+| default | steps 4-6 (on a CPU: 4 and 6) | about 0.8 to 1 s, up to 2.5 s | 4 to 38 s |
 | `--rerank on` | force step 5 on a CPU | | adds about 13 s |
-| `--reject off` | always return the best frame (Stage 2) | about 0.5 s | |
+| `--reject off` | always return the best frame | about 0.5 s | |
 | `--reject off --rerank off` | similarity only | about 7 ms | |
+| `--event-order off` | treat "before" and "after" as ordinary words | | |
 
 These times exclude loading the models. On battery the laptop limits its GPU, and the default took
-about 1.9 s per question, up to 8.3 s. The Stage 1 baseline is still available with `--model clip-b32 --views whole` on `index`.
+about 1.9 s per question, up to 8.3 s.
 
-Reasons, measurements and failures: [NOTES.md](NOTES.md). History: [CHANGELOG.md](CHANGELOG.md).
+Earlier versions can still be run: Stage 3 is `search --event-order off`, Stage 2 adds
+`--reject off`, and Stage 1 is `index --model clip-b32 --views whole` with
+`search --event-order off`.
+
+Reasons, measurements and failures: [REPORT.md](REPORT.md) for Stage 4, [NOTES.md](NOTES.md) for
+the earlier stages. History: [CHANGELOG.md](CHANGELOG.md).
 Agent use: [AGENT_LOG.md](AGENT_LOG.md).
 
 ## Results and checks
 
+- Stage 4: [answers.json](results/stage4/answers.json) for all 24 public questions,
+  [answers before](results/stage4/answers_before.json), [scores](results/stage4/scores.json),
+  [baseline](results/stage4/benchmark_before.json) and [final](results/stage4/benchmark_after.json)
+  measurements, [repeated index timing](results/stage4/index_timing.json),
+  [contact sheet](results/stage4/contact_sheet.jpg), [failures](results/stage4/failures.jpg)
 - Stage 3: [answers before](results/stage3/answers_before.json) and
   [after](results/stage3/answers_after.json), [scores](results/stage3/scores.json),
   [calibration](results/stage3/calibration.json), [contact sheet](results/stage3/contact_sheet.jpg),
@@ -94,6 +110,10 @@ Agent use: [AGENT_LOG.md](AGENT_LOG.md).
 pip install -r requirements-dev.txt
 python -m pytest
 python scripts/check_gpu.py
+python scripts/benchmark.py --videos videos --queries queries.json --work bench_index --out benchmark.json
+python scripts/time_indexing.py --videos videos --work timing --out timing.json
+python scripts/compare_index_files.py timing/one_at_a_time_s timing/parallel_s
+python scripts/score_answers.py --labels eval/public_labels.json --answers answers.json --list
 python scripts/calibrate_rejection.py --index index --out results/stage3/calibration.json
 python scripts/score_answers.py --write-queries all_queries.json
 python main.py search --index index --queries all_queries.json --out all_after.json

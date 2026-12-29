@@ -1,0 +1,125 @@
+[
+  {
+    "id": "P1",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 3.5,
+    "score": 2.6383
+  },
+  {
+    "id": "P2",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 41.5,
+    "score": 2.4927
+  },
+  {
+    "id": "P3",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 37.5,
+    "score": 2.7727
+  },
+  {
+    "id": "P4",
+    "status": "FOUND",
+    "video_id": "V3",
+    "time_s": 38.0,
+    "score": 2.6436
+  },
+  {
+    "id": "P5",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 52.0,
+    "score": 2.9743
+  },
+  {
+    "id": "P6",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 12.5,
+    "score": 1.8319
+  },
+  {
+    "id": "P7",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 8.5,
+    "score": 2.9598
+  },
+  {
+    "id": "P8",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 13.5,
+    "score": 2.2211
+  },
+  {
+    "id": "P9",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 22.5,
+    "score": 1.7074
+  },
+  {
+    "id": "K1",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 43.0,
+    "score": 3.0871
+  },
+  {
+    "id": "K2",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 12.5,
+    "score": 2.2773
+  },
+  {
+    "id": "K3",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 41.5,
+    "score": 3.662
+  },
+  {
+    "id": "K4",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 43.0,
+    "score": 2.5197
+  },
+  {
+    "id": "K5",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 46.5,
+    "score": 2.1111
+  },
+  {
+    "id": "K6",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 39.5,
+    "score": 2.1692
+  },
+  {
+    "id": "K7",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 13.5,
+    "score": 3.8166
+  },
+  {
+    "id": "K8",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 20.5,
+    "score": 1.9795
+  },
+  {
+    "id": "K9",
+    "status": "NOT_FOUND"
+  }
+]

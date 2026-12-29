@@ -1,0 +1,29 @@
+{
+  "note": "All 24 public questions, checked by eye. Q21-Q24 were labelled before any Stage 4 change. Used only by scripts, never by main.py.",
+  "queries": [
+    {"id": "Q01", "text": "Find the indoor waiting area with several rows of benches.", "absent": false, "video_id": "V1", "ranges": [[0, 60]], "split": "public"},
+    {"id": "Q02", "text": "Show a large white bus passing through the foreground of a parking lot.", "absent": false, "video_id": "V2", "ranges": [[13.5, 23.2]], "split": "public"},
+    {"id": "Q03", "text": "Find someone riding a bicycle between parked cars.", "absent": false, "video_id": "V2", "ranges": [[28, 36.3], [37.3, 38.2]], "split": "public"},
+    {"id": "Q04", "text": "Find a person seated on a pink or red bench near a window.", "absent": false, "video_id": "V1", "ranges": [[0, 60]], "split": "public"},
+    {"id": "Q05", "text": "Show a pedestrian walking left across the foreground after the bus and bicycle are gone.", "absent": false, "video_id": "V2", "ranges": [[39.3, 41.7], [46, 60]], "split": "public"},
+    {"id": "Q06", "text": "Find a camouflage-pattern backpack resting on a black bench.", "absent": false, "video_id": "V1", "ranges": [[0, 60]], "split": "public"},
+    {"id": "Q07", "text": "Show a small red fire hydrant on grass at the edge of a parking lot.", "absent": false, "video_id": "V2", "ranges": [[0, 13.5], [17, 60]], "split": "public"},
+    {"id": "Q08", "text": "Find the silver drink dispensers on a table near the gym bleachers.", "absent": false, "video_id": "V3", "ranges": [[0, 60]], "split": "public"},
+    {"id": "Q09", "text": "Find the orange snack packets on a folding table near lockers.", "absent": false, "video_id": "V4", "ranges": [[0, 60]], "split": "public"},
+    {"id": "Q10", "text": "Show a person in a red top standing on the wooden gym floor to the left of the entire block of chairs.", "absent": false, "video_id": "V3", "ranges": [[0, 12]], "split": "public"},
+    {"id": "Q11", "text": "Find a person in a black jacket, green shoes and a high bun bending over a bag on the floor.", "absent": false, "video_id": "V4", "ranges": [[26, 35.4]], "split": "public"},
+    {"id": "Q12", "text": "Find someone in light blue reaching toward the drinks on the table next to the gym bleachers.", "absent": false, "video_id": "V3", "ranges": [[42.6, 46.9]], "split": "public"},
+    {"id": "Q13", "text": "Find a person in a blue shirt getting up from the chair behind the snack table.", "absent": false, "video_id": "V4", "ranges": [[8.9, 10.2]], "split": "public"},
+    {"id": "Q14", "text": "Show a cyclist riding across the wooden floor of the gym.", "absent": true, "split": "public"},
+    {"id": "Q15", "text": "Show the small freestanding sign on a slim black pole beside the pale wall in the waiting room.", "absent": false, "video_id": "V1", "ranges": [[0, 60]], "split": "public"},
+    {"id": "Q16", "text": "Find a bright yellow school bus driving past the parked cars.", "absent": true, "split": "public"},
+    {"id": "Q17", "text": "Show a light-colored handbag on a black bench beside a seated person wearing a light top.", "absent": false, "video_id": "V1", "ranges": [[0, 60]], "split": "public"},
+    {"id": "Q18", "text": "Find a person in the locker-lined hallway wearing a bright yellow motorcycle helmet.", "absent": true, "split": "public"},
+    {"id": "Q19", "text": "Show an exchange across the snack table as the customer in dark sunglasses reaches toward the seller.", "absent": false, "video_id": "V4", "ranges": [[50.7, 52.2]], "split": "public"},
+    {"id": "Q20", "text": "Find a red bicycle parked beside the pink bench in the waiting room.", "absent": true, "split": "public"},
+    {"id": "Q21", "text": "Find a pedestrian wearing dark clothes, visible to the left of the red SUV on the same driveway.", "absent": false, "video_id": "V2", "ranges": [[45.9, 60]], "split": "public"},
+    {"id": "Q22", "text": "Show the bus crossing in front of the orange lift, before the cyclist appears.", "absent": false, "video_id": "V2", "ranges": [[17.9, 21.9]], "split": "public"},
+    {"id": "Q23", "text": "After bending down over a black bag, show the customer upright again with the bag on their shoulder at the snack table.", "absent": false, "video_id": "V4", "ranges": [[35.9, 60]], "split": "public"},
+    {"id": "Q24", "text": "Show the dark-clothed person walking left across the open gym floor toward the drinks table after someone in light blue has arrived there.", "absent": false, "video_id": "V3", "ranges": [[46.5, 56.2]], "split": "public"}
+  ]
+}

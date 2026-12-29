@@ -58,3 +58,32 @@ Other checks:
   to rescue them.
 - The frames of the rejected questions were inspected by eye, and rejection was run in a clean
   CPU-only installation.
+
+## Stage 4
+
+**Instruction.** Speed up indexing by running video reading and image work in parallel, with
+identical answers.
+
+**Check.** The agent's first version read two videos side by side. The index was identical, but the
+time only fell from 37.9 to 27.5 s. Timed separately, the processor work took 10.7 s and the GPU work
+10.6 s, so the GPU was still waiting: reading two videos at once delays the first finished one.
+
+**Decision.** Changed the suggestion to one background reader that goes through the videos in order.
+That took about 16 s, and the index is still identical byte for byte.
+
+**Second instruction.** Use the order of events in questions with "before" and "after".
+
+**Check.** The agent wrote 9 practice and 9 held-out questions before building anything. It then
+suggested letting Qwen3.5 rank these questions. It improved practice from 6 to 7 of 9 and also fixed
+the public question Q22, but the held-out score stayed at 5 of 9.
+
+**Decision.** Rejected it, because the held-out questions were meant to decide. It also let a false
+match through and made these questions slower. Keeping it for Q22 would have been tuning to the test.
+
+Other checks:
+- An interrupted timing run left a half-built index. It has no manifest, so search refuses it.
+- The saved public answers still came from the rejected idea at that point. They were made again with
+  the final code.
+- One repeated timing overlapped with another job, so it was thrown away and repeated alone.
+- The final code answered 5 of 5 questions on a small collection with other file names, sizes and frame
+  rates and a broken file, and it ran in a clean installation without a GPU.

@@ -1,5 +1,8 @@
 """Fast checks on synthetic data; no model download or GPU needed."""
 import json
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 import cv2
 import numpy as np
@@ -7,7 +10,10 @@ import pytest
 import torch
 
 from main import answer_queries, load_queries
+from vidsearch import index as index_module
 from vidsearch.index import Index, build_index
+from vidsearch.order import split_order
+from vidsearch.parallel import in_background, ordered_map
 from vidsearch.rerank import CANDIDATES, candidate_image, combine
 from vidsearch.verify import THRESHOLD, any_match, to_patches
 from vidsearch.motion import background_of, motion_boxes, shrink
@@ -173,6 +179,75 @@ def test_patches_keep_every_pixel():
     assert torch.equal(first, images[0, :16, :16].permute(2, 0, 1))
     second = ((patches[1].reshape(3, 2, 16, 16)[:, 0] + 1) * 127.5).round().long()
     assert torch.equal(second, images[0, :16, 16:32].permute(2, 0, 1))
+
+
+def test_parallel_indexing_gives_exactly_the_same_index(tmp_path, monkeypatch):
+    monkeypatch.setattr(index_module, "WINDOW", 5)  # several background windows per video
+    videos = tmp_path / "videos"
+    videos.mkdir()
+    write_small_mover(videos / "a.mp4", RED)
+    (videos / "b.mp4").write_bytes(b"not a video")  # skipped, and must not shift the others
+    write_video(videos / "c.mp4", [RED, GREEN, BLUE])
+    for workers in (1, 4):
+        build_index(videos, tmp_path / str(workers), ColourEncoder(), 2, "squash", batch_size=7,
+                    workers=workers)
+    one, four = Index(tmp_path / "1"), Index(tmp_path / "4")
+    assert one.manifest["video_ids"] == four.manifest["video_ids"] == ["a", "c"]
+    assert (tmp_path / "1/frames.bin").read_bytes() == (tmp_path / "4/frames.bin").read_bytes()
+    for name in ("vectors", "view_frames", "view_boxes", "frame_videos", "times", "frame_offsets"):
+        assert np.array_equal(getattr(one, name), getattr(four, name)), name
+
+
+def test_parallel_helpers_keep_order_and_pass_on_errors():
+    def slow_first(number):
+        time.sleep(0.05 if number == 0 else 0)
+        return number
+
+    with ThreadPoolExecutor(4) as pool:
+        assert list(ordered_map(pool, slow_first, range(10), ahead=4)) == list(range(10))
+    assert list(in_background(iter(range(10)), ahead=2)) == list(range(10))
+
+    def broken():
+        yield 1
+        raise ValueError("bad frame")
+
+    items = in_background(broken(), ahead=2)
+    assert next(items) == 1
+    with pytest.raises(ValueError, match="bad frame"):
+        next(items)
+
+
+class ColourWords(ColourEncoder):
+    """The vector of a text is the first colour it names."""
+    def encode_texts(self, texts):
+        colours = {"red": [1, 0, 0], "green": [0, 1, 0], "blue": [0, 0, 1]}
+        return np.array([next(colours[w] for w in re.findall(r"[a-z]+", t.lower()) if w in colours)
+                         for t in texts], np.float32)
+
+
+def test_event_order_picks_the_moment_on_the_right_side(tmp_path):
+    """Stage 4 failure: "the bus before the cyclist appears" returned the cyclist (Q22)."""
+    (tmp_path / "videos").mkdir()
+    write_video(tmp_path / "videos" / "a.mp4", [RED, BLUE, RED])
+    write_video(tmp_path / "videos" / "b.mp4", [RED, GREEN, RED])  # never blue
+    build_index(tmp_path / "videos", tmp_path / "index", ColourWords(), 2, "squash")
+    index = Index(tmp_path / "index")
+    queries = [{"id": "after", "text": "After the blue has gone, show a red scene."},
+               {"id": "before", "text": "Show a red scene before the blue appears."}]
+    after, before = answer_queries(queries, index, ColourWords())[0]
+    assert after["video_id"] == before["video_id"] == "a"
+    assert after["time_s"] >= 2 and before["time_s"] < 1
+    plain, _ = answer_queries(queries, index, ColourWords(), event_order=False)
+    assert plain[0]["time_s"] < 2  # without the order step, "after" is ignored
+
+
+def test_order_questions_are_split_and_others_are_left_alone():
+    assert split_order("Show a bus crossing, before the cyclist appears.") == (
+        "Show a bus crossing.", "before", "The cyclist appears.")
+    assert split_order("Right after bending down, show the man standing up.") == (
+        "Show the man standing up.", "after", "Bending down.")
+    for text in ("Find a red bus.", "Find a person standing before a mirror.", "", "after"):
+        assert split_order(text) is None
 
 
 def test_bad_inputs_fail_clearly(tmp_path):

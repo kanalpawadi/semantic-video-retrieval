@@ -1,0 +1,11 @@
+{
+ "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "one_at_a_time_s": [
+  47.9,
+  43.13
+ ],
+ "parallel_s": [
+  18.07,
+  20.36
+ ]
+}

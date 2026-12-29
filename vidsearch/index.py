@@ -1,51 +1,65 @@
 """Build, save, load and query the frame index."""
 import json
+import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import cv2
 import numpy as np
 
 from .motion import background_of, motion_boxes, shrink
+from .order import order_scores
+from .parallel import in_background, ordered_map
 from .video import list_videos, resize_frame, sample_frames
 
 VERSION = 3
 WINDOW = 120  # sampled frames used to estimate the background
 JPEG_QUALITY = 80
+WORKERS = min(8, os.cpu_count() or 1)  # threads for resizing and JPEG work
+READY_FRAMES = 2 * WINDOW  # finished frames that may wait for the encoder, about 1.2 MB each
 
 
-def frame_views(path, fps, size, resize, views):
+def frame_views(path, fps, size, resize, views, pool=None, ahead=WORKERS):
     """Yield (time_s, boxes, images, jpeg) per sampled frame. The whole frame comes first."""
     if views == "whole":
         for time_s, frame in sample_frames(path, fps):
             yield time_s, [(0, 0, 0)], [resize_frame(frame, size, resize)], None
         return
 
-    def finish(chunk, small_frames):
-        background = background_of(small_frames)
-        for time_s, jpeg, whole, small in chunk:
-            frame = cv2.imdecode(jpeg, cv2.IMREAD_COLOR)
-            boxes = motion_boxes(small, background, frame.shape)
-            crops = [resize_frame(frame[t:t + s, x:x + s], size, "squash") for x, t, s in boxes]
-            yield time_s, [(0, 0, 0)] + boxes, [whole] + crops, jpeg
-
     # Frames wait for the background as JPEGs: raw 1080p frames would need 750 MB a minute.
     # The same JPEGs are saved in the index, so search can look closely at its top candidates.
-    chunk, recent = [], []
-    for time_s, frame in sample_frames(path, fps):
+    def prepare(sample):
+        time_s, frame = sample
         jpeg = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])[1]
-        small = shrink(frame)
-        chunk.append((time_s, jpeg, resize_frame(frame, size, resize), small))
-        recent = (recent + [small])[-WINDOW:]
+        return time_s, jpeg, resize_frame(frame, size, resize), shrink(frame)
+
+    def finish(prepared, background):
+        time_s, jpeg, whole, small = prepared
+        frame = cv2.imdecode(jpeg, cv2.IMREAD_COLOR)
+        boxes = motion_boxes(small, background, frame.shape)
+        crops = [resize_frame(frame[t:t + s, x:x + s], size, "squash") for x, t, s in boxes]
+        return time_s, [(0, 0, 0)] + boxes, [whole] + crops, jpeg
+
+    def finish_all(chunk, small_frames):
+        background = background_of(small_frames)
+        return ordered_map(pool, lambda prepared: finish(prepared, background), chunk, ahead)
+
+    chunk, recent = [], []
+    for prepared in ordered_map(pool, prepare, sample_frames(path, fps), ahead):
+        chunk.append(prepared)
+        recent = (recent + [prepared[3]])[-WINDOW:]
         if len(chunk) == WINDOW:
-            yield from finish(chunk, recent)
+            yield from finish_all(chunk, recent)
             chunk = []
     if chunk:  # a short last chunk still sees the previous frames' background
-        yield from finish(chunk, recent)
+        yield from finish_all(chunk, recent)
 
 
-def build_index(video_dir, out_dir, encoder, fps, resize, views="motion", batch_size=64):
+def build_index(video_dir, out_dir, encoder, fps, resize, views="motion", batch_size=64,
+                workers=WORKERS):
+    """Index a folder. The result does not depend on `workers`; 1 does one thing at a time."""
     videos = list_videos(video_dir)
     out_dir = Path(out_dir)
     start = time.perf_counter()
@@ -56,24 +70,34 @@ def build_index(video_dir, out_dir, encoder, fps, resize, views="motion", batch_
     (out_dir / "manifest.json").unlink(missing_ok=True)
     frame_file = open(out_dir / "frames.bin", "wb")
     offsets = [0]
-    for video_id, path in videos.items():
-        frames_before = len(times)
-        for time_s, boxes, images, jpeg in frame_views(path, fps, encoder.size, resize, views):
-            view_frames += [len(times)] * len(images)
-            view_boxes += boxes
-            frame_videos.append(len(video_ids))
-            times.append(time_s)
-            offsets.append(offsets[-1] + (0 if jpeg is None else frame_file.write(jpeg.tobytes())))
-            batch += images
-            while len(batch) >= batch_size:
-                vectors.append(encoder.encode_images(batch[:batch_size]))
-                batch = batch[batch_size:]
-        count = len(times) - frames_before
-        if count:
+    pool = ThreadPoolExecutor(workers) if workers > 1 else None
+
+    def all_views():
+        for video_id, path in videos.items():
+            for view in frame_views(path, fps, encoder.size, resize, views, pool, workers):
+                yield video_id, view
+
+    # With a pool, videos are read in the background while this thread feeds the encoder.
+    stream = in_background(all_views(), READY_FRAMES) if pool else all_views()
+    for video_id, (time_s, boxes, images, jpeg) in stream:
+        if video_id not in video_ids:
             video_ids.append(video_id)
+        view_frames += [len(times)] * len(images)
+        view_boxes += boxes
+        frame_videos.append(len(video_ids) - 1)
+        times.append(time_s)
+        offsets.append(offsets[-1] + (0 if jpeg is None else frame_file.write(jpeg.tobytes())))
+        batch += images
+        while len(batch) >= batch_size:
+            vectors.append(encoder.encode_images(batch[:batch_size]))
+            batch = batch[batch_size:]
+    for video_id in videos:
+        count = frame_videos.count(video_ids.index(video_id)) if video_id in video_ids else 0
         print(f"{video_id}: {count} frames" if count else
               f"warning: {video_id} could not be decoded, skipped", file=sys.stderr)
     frame_file.close()
+    if pool:
+        pool.shutdown()
     if batch:
         vectors.append(encoder.encode_images(batch))
     if not vectors:
@@ -99,6 +123,7 @@ def build_index(video_dir, out_dir, encoder, fps, resize, views="motion", batch_
         "frames": len(times),
         "encoded_views": len(vectors),
         "vector_size": int(vectors.shape[1]),
+        "workers": workers,
         "indexing_seconds": round(seconds, 2),
         "index_bytes": (out_dir / "frames.npz").stat().st_size,
         "stored_frame_bytes": offsets[-1],
@@ -163,9 +188,16 @@ class Index:
         frame = int(scores.argmax())
         return self.video_of(frame), float(self.times[frame]), float(scores[frame])
 
-    def ranked(self, query_vector, count, gap_s=2.0):
-        """Return the best frames as dicts, skipping near-duplicates within gap_s seconds."""
+    def ranked(self, query_vector, count, gap_s=2.0, order=None):
+        """Return the best frames as dicts, skipping near-duplicates within gap_s seconds.
+
+        order is None or ("before" or "after", vector of the other event).
+        """
         scores, similarity = self.score_frames(query_vector)
+        if order is not None:
+            relation, other_vector = order
+            scores = order_scores(scores, self.score_frames(other_vector)[0], relation,
+                                  self.frame_videos)
         results = []
         for frame in np.argsort(-scores, kind="stable"):  # ties: earliest first
             video_id, time_s = self.video_of(frame), float(self.times[frame])

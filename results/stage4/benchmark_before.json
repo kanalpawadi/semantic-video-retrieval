@@ -1,0 +1,55 @@
+{
+ "index_process_s": 54.44,
+ "manifest": {
+  "version": 3,
+  "model_key": "siglip2-b16",
+  "model_id": "google/siglip2-base-patch16-224",
+  "weights_revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "sample_fps": 2.0,
+  "resize": "squash",
+  "views": "motion",
+  "video_ids": [
+   "V1",
+   "V2",
+   "V3",
+   "V4"
+  ],
+  "frames": 480,
+  "encoded_views": 2903,
+  "vector_size": 768,
+  "indexing_seconds": 36.49,
+  "index_bytes": 4516594,
+  "stored_frame_bytes": 149827322
+ },
+ "index_mb": {
+  "frames.bin": 149.83,
+  "frames.npz": 4.52,
+  "manifest.json": 0.0
+ },
+ "cold_start_s": 24.68,
+ "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "warm": {
+  "queries": 24,
+  "passes": 3,
+  "median_ms": 980.9,
+  "p95_ms": 2052.0,
+  "max_ms": 2224.0,
+  "median_ms_per_pass": [
+   1035.1,
+   787.6,
+   797.6
+  ],
+  "same_answers_every_pass": true,
+  "found": {
+   "median_ms": 788.4,
+   "p95_ms": 1315.8,
+   "max_ms": 1620.0
+  },
+  "not_found": {
+   "median_ms": 2016.7,
+   "p95_ms": 2204.7,
+   "max_ms": 2224.0
+  }
+ }
+}

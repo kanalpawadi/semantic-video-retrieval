@@ -1,0 +1,117 @@
+{
+ "order_before": {
+  "groups": {
+   "calibration": {
+    "right": 1,
+    "total": 9,
+    "wrong moment": 7,
+    "genuine match lost": 1,
+    "correctly rejected": 1
+   },
+   "test": {
+    "right": 4,
+    "total": 9,
+    "correct moment": 3,
+    "wrong moment": 4,
+    "genuine match lost": 1,
+    "correctly rejected": 1
+   }
+  },
+  "questions": {
+   "P1": "wrong moment",
+   "P2": "wrong moment",
+   "P3": "genuine match lost",
+   "P4": "wrong moment",
+   "P5": "wrong moment",
+   "P6": "wrong moment",
+   "P7": "wrong moment",
+   "P8": "wrong moment",
+   "P9": "correctly rejected",
+   "K1": "correct moment",
+   "K2": "wrong moment",
+   "K3": "wrong moment",
+   "K4": "correct moment",
+   "K5": "genuine match lost",
+   "K6": "wrong moment",
+   "K7": "correct moment",
+   "K8": "wrong moment",
+   "K9": "correctly rejected"
+  }
+ },
+ "order_after": {
+  "groups": {
+   "calibration": {
+    "right": 6,
+    "total": 9,
+    "correct moment": 5,
+    "wrong moment": 3,
+    "correctly rejected": 1
+   },
+   "test": {
+    "right": 5,
+    "total": 9,
+    "correct moment": 4,
+    "wrong moment": 4,
+    "correctly rejected": 1
+   }
+  },
+  "questions": {
+   "P1": "correct moment",
+   "P2": "wrong moment",
+   "P3": "correct moment",
+   "P4": "correct moment",
+   "P5": "wrong moment",
+   "P6": "correct moment",
+   "P7": "wrong moment",
+   "P8": "correct moment",
+   "P9": "correctly rejected",
+   "K1": "correct moment",
+   "K2": "wrong moment",
+   "K3": "wrong moment",
+   "K4": "correct moment",
+   "K5": "correct moment",
+   "K6": "wrong moment",
+   "K7": "correct moment",
+   "K8": "wrong moment",
+   "K9": "correctly rejected"
+  }
+ },
+ "order_rejected_idea": {
+  "groups": {
+   "calibration": {
+    "right": 7,
+    "total": 9,
+    "correct moment": 7,
+    "wrong moment": 1,
+    "false match": 1
+   },
+   "test": {
+    "right": 5,
+    "total": 9,
+    "correct moment": 4,
+    "wrong moment": 4,
+    "correctly rejected": 1
+   }
+  },
+  "questions": {
+   "P1": "correct moment",
+   "P2": "correct moment",
+   "P3": "correct moment",
+   "P4": "correct moment",
+   "P5": "correct moment",
+   "P6": "correct moment",
+   "P7": "wrong moment",
+   "P8": "correct moment",
+   "P9": "false match",
+   "K1": "correct moment",
+   "K2": "wrong moment",
+   "K3": "wrong moment",
+   "K4": "correct moment",
+   "K5": "correct moment",
+   "K6": "wrong moment",
+   "K7": "correct moment",
+   "K8": "wrong moment",
+   "K9": "correctly rejected"
+  }
+ }
+}

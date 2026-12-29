@@ -1,5 +1,14 @@
 # Changelog
 
+## Stage 4: event order and faster indexing
+
+- Indexing reads video, processes images and encodes at the same time. It takes less than half the
+  time and builds exactly the same index (`--workers 1` for one thing at a time).
+- Questions with "before", "after" or "once" are split into the wanted event and the other event,
+  and the order of the two is used in the search (`--event-order off` for the Stage 3 behaviour).
+- Tried and rejected: reading two videos side by side, and letting Qwen3.5 rank order questions.
+- Added a benchmark, an index comparison, 18 labelled order questions and tests for all of this.
+
 ## Stage 3: rejecting questions with no match
 
 - `search` answers `NOT_FOUND` when none of the top 10 frames passes a yes/no check by
