@@ -1,0 +1,208 @@
+{
+ "rows": [
+  {
+   "candidates": 10,
+   "weight": 0,
+   "questions": 20,
+   "hits": 17,
+   "missed": [
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 10,
+   "weight": 1,
+   "questions": 20,
+   "hits": 18,
+   "missed": [
+    "D02",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 10,
+   "weight": 2,
+   "questions": 20,
+   "hits": 17,
+   "missed": [
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 10,
+   "weight": 3,
+   "questions": 20,
+   "hits": 16,
+   "missed": [
+    "Q05",
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 20,
+   "weight": 0,
+   "questions": 20,
+   "hits": 17,
+   "missed": [
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 20,
+   "weight": 1,
+   "questions": 20,
+   "hits": 17,
+   "missed": [
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 20,
+   "weight": 2,
+   "questions": 20,
+   "hits": 16,
+   "missed": [
+    "Q05",
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 20,
+   "weight": 3,
+   "questions": 20,
+   "hits": 16,
+   "missed": [
+    "Q05",
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 30,
+   "weight": 0,
+   "questions": 20,
+   "hits": 17,
+   "missed": [
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 30,
+   "weight": 1,
+   "questions": 20,
+   "hits": 17,
+   "missed": [
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 30,
+   "weight": 2,
+   "questions": 20,
+   "hits": 16,
+   "missed": [
+    "Q05",
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 30,
+   "weight": 3,
+   "questions": 20,
+   "hits": 16,
+   "missed": [
+    "Q05",
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 40,
+   "weight": 0,
+   "questions": 20,
+   "hits": 17,
+   "missed": [
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 40,
+   "weight": 1,
+   "questions": 20,
+   "hits": 17,
+   "missed": [
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 40,
+   "weight": 2,
+   "questions": 20,
+   "hits": 16,
+   "missed": [
+    "Q05",
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  },
+  {
+   "candidates": 40,
+   "weight": 3,
+   "questions": 20,
+   "hits": 16,
+   "missed": [
+    "Q05",
+    "D02",
+    "Q12",
+    "Q13"
+   ]
+  }
+ ],
+ "first_correct_rank": {
+  "Q01": 1,
+  "Q02": 1,
+  "Q03": 1,
+  "Q04": 1,
+  "Q05": 1,
+  "D01": 1,
+  "D02": 4,
+  "D03": 1,
+  "D04": 1,
+  "D05": 1,
+  "D06": 1,
+  "D07": 1,
+  "Q06": 1,
+  "Q07": 1,
+  "Q08": 1,
+  "Q09": 1,
+  "Q10": 1,
+  "Q11": 1,
+  "Q12": 2,
+  "Q13": 15
+ }
+}

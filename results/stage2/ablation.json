@@ -1,0 +1,113 @@
+[
+ {
+  "model_key": "clip-b32",
+  "views": "whole",
+  "encoded_views": 480,
+  "indexing_seconds": 12.15,
+  "index_bytes": 510338,
+  "Q": 6,
+  "D": 4,
+  "H": 6,
+  "missed": [
+   "Q01",
+   "Q04",
+   "Q05",
+   "D01",
+   "D02",
+   "D07",
+   "Q06",
+   "Q11",
+   "Q12",
+   "Q13",
+   "H03",
+   "H08",
+   "H09",
+   "H10"
+  ]
+ },
+ {
+  "model_key": "clip-b32",
+  "views": "motion",
+  "encoded_views": 2903,
+  "indexing_seconds": 25.18,
+  "index_bytes": 3030258,
+  "Q": 8,
+  "D": 5,
+  "H": 7,
+  "missed": [
+   "Q01",
+   "Q05",
+   "D01",
+   "D04",
+   "Q11",
+   "Q12",
+   "Q13",
+   "H03",
+   "H09",
+   "H10"
+  ]
+ },
+ {
+  "model_key": "siglip2-b16",
+  "views": "whole",
+  "encoded_views": 480,
+  "indexing_seconds": 13.58,
+  "index_bytes": 756098,
+  "Q": 9,
+  "D": 5,
+  "H": 6,
+  "missed": [
+   "Q05",
+   "D01",
+   "D02",
+   "Q11",
+   "Q12",
+   "Q13",
+   "H03",
+   "H07",
+   "H08",
+   "H09"
+  ]
+ },
+ {
+  "model_key": "siglip2-b16",
+  "views": "motion",
+  "encoded_views": 2903,
+  "indexing_seconds": 34.13,
+  "index_bytes": 4516594,
+  "Q": 11,
+  "D": 6,
+  "H": 8,
+  "missed": [
+   "D02",
+   "Q12",
+   "Q13",
+   "H03",
+   "H08"
+  ]
+ },
+ {
+  "model_key": "siglip2-b16-512",
+  "views": "whole",
+  "encoded_views": 480,
+  "indexing_seconds": 20.85,
+  "index_bytes": 756098,
+  "Q": 7,
+  "D": 4,
+  "H": 7,
+  "missed": [
+   "Q05",
+   "D01",
+   "D02",
+   "D05",
+   "Q08",
+   "Q10",
+   "Q11",
+   "Q12",
+   "Q13",
+   "H03",
+   "H08",
+   "H09"
+  ]
+ }
+]

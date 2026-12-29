@@ -2,6 +2,8 @@
 
 python main.py index  --videos videos --out index
 python main.py search --index index --queries queries.json --out answers.json
+
+The Stage 1 baseline is still available: index --model clip-b32 --views whole
 """
 import argparse
 import json
@@ -10,9 +12,10 @@ import sys
 import time
 from pathlib import Path
 
-DEFAULT_MODEL = "clip-b32"
+DEFAULT_MODEL = "siglip2-b16"
 DEFAULT_FPS = 2.0
 DEFAULT_RESIZE = "squash"
+DEFAULT_VIEWS = "motion"
 
 
 def load_queries(path):
@@ -33,7 +36,8 @@ def run_index(args):
 
     if args.fps <= 0:
         raise SystemExit("error: --fps must be positive")
-    manifest = build_index(args.videos, args.out, Encoder(args.model), args.fps, args.resize)
+    manifest = build_index(args.videos, args.out, Encoder(args.model), args.fps, args.resize,
+                           args.views)
     print(json.dumps(manifest, indent=2))
 
 
@@ -45,12 +49,25 @@ def run_search(args):
     index = Index(args.index)
     encoder = Encoder(index.manifest["model_key"])
     encoder.encode_texts(["warm up"])  # first call includes GPU start-up cost
+    rerank = args.rerank == "on" or (args.rerank == "auto" and encoder.device == "cuda")
+    if rerank and not index.has_frames:
+        rerank = False  # a whole-frame index stores no frames to look at
+    if rerank:
+        from vidsearch.rerank import Reranker
+        reranker = Reranker(encoder.device)
+        reranker.best(index, "warm up", encoder.encode_texts(["warm up"])[0])
+    elif args.rerank == "auto" and index.has_frames:
+        print("no GPU: skipping the second pass; add --rerank on for slower, better answers",
+              file=sys.stderr)
 
     answers, latencies = [], []
     for query in queries:
         start = time.perf_counter()
         vector = encoder.encode_texts([query["text"]])[0]
-        video_id, time_s, score = index.best(vector)
+        if rerank:
+            video_id, time_s, score = reranker.best(index, query["text"], vector)
+        else:
+            video_id, time_s, score = index.best(vector)
         latencies.append((time.perf_counter() - start) * 1000)
         answers.append({"id": query["id"], "status": "FOUND", "video_id": video_id,
                         "time_s": round(time_s, 3), "score": round(score, 4)})
@@ -72,15 +89,19 @@ def main():
     index = commands.add_parser("index", help="index a folder of videos")
     index.add_argument("--videos", required=True)
     index.add_argument("--out", required=True)
-    index.add_argument("--model", default=DEFAULT_MODEL, choices=["clip-b32", "siglip2-b16"])
+    index.add_argument("--model", default=DEFAULT_MODEL, choices=["clip-b32", "siglip2-b16", "siglip2-b16-512"])
     index.add_argument("--fps", type=float, default=DEFAULT_FPS, help="frames sampled per second")
     index.add_argument("--resize", default=DEFAULT_RESIZE, choices=["crop", "squash", "pad"])
+    index.add_argument("--views", default=DEFAULT_VIEWS, choices=["whole", "motion"],
+                       help="whole frames only, or also crops around moving things")
     index.set_defaults(run=run_index)
 
     search = commands.add_parser("search", help="answer queries from a saved index")
     search.add_argument("--index", required=True)
     search.add_argument("--queries", required=True)
     search.add_argument("--out", required=True)
+    search.add_argument("--rerank", default="auto", choices=["auto", "on", "off"],
+                        help="check the top 10 frames with a second model (auto: only on a GPU)")
     search.set_defaults(run=run_search)
 
     args = parser.parse_args()

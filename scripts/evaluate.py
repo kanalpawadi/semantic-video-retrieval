@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from vidsearch.encoder import MODELS, Encoder  # noqa: E402
+from vidsearch.encoder import Encoder  # noqa: E402
 from vidsearch.video import list_videos, resize_frame, sample_frames  # noqa: E402
 
 MODES = ["crop", "squash", "pad"]
@@ -66,7 +66,7 @@ def main():
     print(f"{len(times)} frames, {len(labels)} queries, random guessing scores {chance:.1f} hits")
 
     rows = []
-    for model_key in MODELS:
+    for model_key in ("clip-b32", "siglip2-b16"):
         encoder = Encoder(model_key)
         assert encoder.size == 224
         texts = {

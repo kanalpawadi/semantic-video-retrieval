@@ -1,5 +1,5 @@
 {
-  "note": "Time ranges marked by eye from the supplied clips. Used only by scripts/evaluate.py, never by main.py.",
+  "note": "Time ranges marked by eye from the supplied clips. Used only by scripts/evaluate.py, never by main.py. Q and D questions were used to choose settings. H questions were held out and scored only after the settings were fixed.",
   "queries": [
     {"id": "Q01", "text": "Find the indoor waiting area with several rows of benches.", "video_id": "V1", "ranges": [[0, 60]]},
     {"id": "Q02", "text": "Show a large white bus passing through the foreground of a parking lot.", "video_id": "V2", "ranges": [[13.5, 23.2]]},
@@ -12,6 +12,24 @@
     {"id": "D04", "text": "Find a cyclist on the open road near a blue SUV.", "video_id": "V2", "ranges": [[31, 36.3]]},
     {"id": "D05", "text": "Find a person on foot beside a red SUV.", "video_id": "V2", "ranges": [[39.3, 42], [46, 49]]},
     {"id": "D06", "text": "Find an orange boom lift parked next to cars.", "video_id": "V2", "ranges": [[0, 18], [22, 60]]},
-    {"id": "D07", "text": "Find a camouflage backpack on a bench.", "video_id": "V1", "ranges": [[0, 60]]}
+    {"id": "D07", "text": "Find a camouflage backpack on a bench.", "video_id": "V1", "ranges": [[0, 60]]},
+    {"id": "Q06", "text": "Find a camouflage-pattern backpack resting on a black bench.", "video_id": "V1", "ranges": [[0, 60]]},
+    {"id": "Q07", "text": "Show a small red fire hydrant on grass at the edge of a parking lot.", "video_id": "V2", "ranges": [[0, 13.5], [17, 60]]},
+    {"id": "Q08", "text": "Find the silver drink dispensers on a table near the gym bleachers.", "video_id": "V3", "ranges": [[0, 60]]},
+    {"id": "Q09", "text": "Find the orange snack packets on a folding table near lockers.", "video_id": "V4", "ranges": [[0, 60]]},
+    {"id": "Q10", "text": "Show a person in a red top standing on the wooden gym floor to the left of the entire block of chairs.", "video_id": "V3", "ranges": [[0, 12]]},
+    {"id": "Q11", "text": "Find a person in a black jacket, green shoes and a high bun bending over a bag on the floor.", "video_id": "V4", "ranges": [[26, 35.4]]},
+    {"id": "Q12", "text": "Find someone in light blue reaching toward the drinks on the table next to the gym bleachers.", "video_id": "V3", "ranges": [[42.6, 46.9]]},
+    {"id": "Q13", "text": "Find a person in a blue shirt getting up from the chair behind the snack table.", "video_id": "V4", "ranges": [[8.9, 10.2]]},
+    {"id": "H01", "text": "Find a basketball hoop.", "video_id": "V3", "ranges": [[0, 60]]},
+    {"id": "H02", "text": "Find an orange cardboard box under a table.", "video_id": "V4", "ranges": [[0, 60]]},
+    {"id": "H03", "text": "Show a person in black standing next to someone in a denim jacket by the drinks table.", "video_id": "V3", "ranges": [[56, 60]]},
+    {"id": "H04", "text": "Show a stack of blue chairs.", "video_id": "V3", "ranges": [[0, 60]]},
+    {"id": "H05", "text": "Find a grey trash can behind a table in a hallway.", "video_id": "V4", "ranges": [[0, 60]]},
+    {"id": "H06", "text": "Find a tan handbag on a bench beside a seated person.", "video_id": "V1", "ranges": [[0, 60]]},
+    {"id": "H07", "text": "Find a person in a red knit hat sitting down.", "video_id": "V1", "ranges": [[0, 60]]},
+    {"id": "H08", "text": "Show a cyclist passing behind a red SUV.", "video_id": "V2", "ranges": [[36.5, 38.2]]},
+    {"id": "H09", "text": "Find a rolling suitcase near a wall.", "video_id": "V1", "ranges": [[0, 60]]},
+    {"id": "H10", "text": "Show a person walking alone with nobody near them on a parking lot road.", "video_id": "V2", "ranges": [[39.3, 41.7], [46, 60]]}
   ]
 }

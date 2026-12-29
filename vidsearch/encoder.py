@@ -10,6 +10,7 @@ from transformers.utils import cached_file
 MODELS = {
     "clip-b32": ("openai/clip-vit-base-patch32", "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"),
     "siglip2-b16": ("google/siglip2-base-patch16-224", "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"),
+    "siglip2-b16-512": ("google/siglip2-base-patch16-512", "a89f5c5093f902bf39d3cd4d81d2c09867f0724b"),
 }
 
 

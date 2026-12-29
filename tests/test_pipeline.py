@@ -7,6 +7,8 @@ import pytest
 
 from main import load_queries
 from vidsearch.index import Index, build_index
+from vidsearch.rerank import CANDIDATES, candidate_image, combine
+from vidsearch.motion import background_of, motion_boxes, shrink
 from vidsearch.video import list_videos, resize_frame, sample_frames
 
 
@@ -55,6 +57,65 @@ def test_crop_loses_the_sides_but_squash_and_pad_keep_them():
     assert resize_frame(frame, 32, "crop").max() == 0
     assert resize_frame(frame, 32, "squash")[16, 0].tolist() == [255, 0, 0]
     assert resize_frame(frame, 32, "pad")[16, 0].tolist() == [255, 0, 0]
+
+
+def write_small_mover(path, colour, seconds=8, fps=10):
+    """A 60-pixel square crosses a grey 1280x720 scene between 4 and 8 seconds."""
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (1280, 720))
+    for number in range(seconds * fps):
+        frame = np.full((720, 1280, 3), 128, np.uint8)
+        if number >= 4 * fps:
+            left = 100 + 25 * (number - 4 * fps)
+            frame[400:460, left:left + 60] = colour
+        writer.write(frame)
+    writer.release()
+
+
+def test_small_moving_object_is_found(tmp_path):
+    """Stage 2 failure: a small object vanishes in the whole frame (Q05, Q11).
+
+    The distractor is slightly red everywhere; the target is a tiny pure red square.
+    """
+    (tmp_path / "videos").mkdir()
+    write_video(tmp_path / "videos" / "distractor.mp4", [(126, 126, 131)] * 3)
+    write_small_mover(tmp_path / "videos" / "target.mp4", RED)
+    red = np.array([1, 0, 0], np.float32)
+    found = {}
+    for views in ("whole", "motion"):
+        build_index(tmp_path / "videos", tmp_path / views, ColourEncoder(), 2, "squash", views)
+        found[views] = Index(tmp_path / views).best(red)
+    assert found["whole"][0] == "distractor"  # the failure
+    assert found["motion"][0] == "target" and found["motion"][1] >= 4  # the fix
+
+
+def test_motion_box_contains_the_object_and_stays_inside_the_frame():
+    empty = np.full((720, 1280, 3), 128, np.uint8)
+    moved = empty.copy()
+    moved[680:720, 1240:1280] = RED  # in the corner
+    background = background_of([shrink(empty)] * 5 + [shrink(moved)])
+    (left, top, side), = motion_boxes(shrink(moved), background, moved.shape)
+    assert left <= 1240 and top <= 680 and left + side == 1280 and top + side == 720
+    assert motion_boxes(shrink(empty), background, empty.shape) == []
+
+
+def test_second_pass_can_overrule_the_first_but_needs_evidence():
+    """Stage 2 failure: H08's correct frame was third on similarity."""
+    similarities = np.linspace(0.20, 0.18, CANDIDATES)
+    answers = np.full(CANDIDATES, -1.0)
+    assert combine(similarities, answers).argmax() == 0  # no opinion: keep the first pass
+    answers[2] = 1.0
+    assert combine(similarities, answers).argmax() == 2
+
+
+def test_stored_frame_matches_the_video(tmp_path):
+    (tmp_path / "videos").mkdir()
+    write_small_mover(tmp_path / "videos" / "a.mp4", RED)
+    build_index(tmp_path / "videos", tmp_path / "index", ColourEncoder(), 2, "squash")
+    index = Index(tmp_path / "index")
+    top = index.ranked(np.array([1, 0, 0], np.float32), 1)[0]
+    image = candidate_image(index.frame_image(top["frame"]), top["best_crop"])
+    assert image.shape == (512, 512, 3)
+    assert (image[..., 0].astype(int) - image[..., 1] > 100).any()  # the red square is visible
 
 
 def test_bad_inputs_fail_clearly(tmp_path):
