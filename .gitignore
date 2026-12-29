@@ -1,0 +1,43 @@
+# Assessment videos and packets: must stay out of the repository
+data/
+videos/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.zip
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Generated indexes, frames and model weights
+artifacts/
+cache/
+frames/
+*.npy
+*.npz
+*.faiss
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local tools
+.claude/
+.vscode/
+.idea/
+
+# Search index built by main.py
+/index/

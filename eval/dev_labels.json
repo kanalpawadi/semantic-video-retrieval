@@ -1,0 +1,17 @@
+{
+  "note": "Time ranges marked by eye from the supplied clips. Used only by scripts/evaluate.py, never by main.py.",
+  "queries": [
+    {"id": "Q01", "text": "Find the indoor waiting area with several rows of benches.", "video_id": "V1", "ranges": [[0, 60]]},
+    {"id": "Q02", "text": "Show a large white bus passing through the foreground of a parking lot.", "video_id": "V2", "ranges": [[13.5, 23.2]]},
+    {"id": "Q03", "text": "Find someone riding a bicycle between parked cars.", "video_id": "V2", "ranges": [[28, 36.3], [37.3, 38.2]]},
+    {"id": "Q04", "text": "Find a person seated on a pink or red bench near a window.", "video_id": "V1", "ranges": [[0, 60]]},
+    {"id": "Q05", "text": "Show a pedestrian walking left across the foreground after the bus and bicycle are gone.", "video_id": "V2", "ranges": [[39.3, 41.7], [46, 60]]},
+    {"id": "D01", "text": "Find a person standing in front of the glass doors.", "video_id": "V1", "ranges": [[5.5, 8], [40.7, 42.7]]},
+    {"id": "D02", "text": "Show someone in striped track pants walking through the waiting room.", "video_id": "V1", "ranges": [[5.7, 12.2], [57.5, 60]]},
+    {"id": "D03", "text": "Show the back of a white bus as it leaves to the right.", "video_id": "V2", "ranges": [[16, 23.3]]},
+    {"id": "D04", "text": "Find a cyclist on the open road near a blue SUV.", "video_id": "V2", "ranges": [[31, 36.3]]},
+    {"id": "D05", "text": "Find a person on foot beside a red SUV.", "video_id": "V2", "ranges": [[39.3, 42], [46, 49]]},
+    {"id": "D06", "text": "Find an orange boom lift parked next to cars.", "video_id": "V2", "ranges": [[0, 18], [22, 60]]},
+    {"id": "D07", "text": "Find a camouflage backpack on a bench.", "video_id": "V1", "ranges": [[0, 60]]}
+  ]
+}

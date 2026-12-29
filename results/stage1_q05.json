@@ -1,0 +1,33 @@
+{
+ "model": "clip-b32",
+ "rows": [
+  {
+   "wording": "original",
+   "view": "whole frame",
+   "top": "V2@17.0",
+   "correct": false,
+   "auc": 0.828
+  },
+  {
+   "wording": "original",
+   "view": "6 crops, best",
+   "top": "V2@32.0",
+   "correct": false,
+   "auc": 0.415
+  },
+  {
+   "wording": "no bus or bicycle words",
+   "view": "whole frame",
+   "top": "V2@34.0",
+   "correct": false,
+   "auc": 0.543
+  },
+  {
+   "wording": "no bus or bicycle words",
+   "view": "6 crops, best",
+   "top": "V2@58.0",
+   "correct": true,
+   "auc": 0.6
+  }
+ ]
+}
